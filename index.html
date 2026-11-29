@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>КЛАТЧ КАП — Турнирная платформа</title>
+<style>
+:root{--bg:#0b0712;--panel:#171022;--panel2:#211631;--line:#3a2852;--txt:#edf2fa;--muted:#91a0b3;--orange:#a855f7;--green:#55d6a5;--red:#ff6677}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#382052 0,transparent 38%),var(--bg);color:var(--txt);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:235px 1fr;min-height:100vh}
+aside{background:#100a19;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}
+.brand{font-size:23px;font-weight:950;letter-spacing:1.3px}.brand b{color:var(--orange)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.navtitle{font-size:10px;color:#8d79a8;letter-spacing:1.5px;font-weight:800;margin:8px 10px}
+nav{display:grid;gap:6px}.nav{border:0;text-align:left;background:transparent;color:#aab7c8;padding:11px 12px;border-radius:8px;font-weight:700}.nav:hover,.nav.active{background:#302044;color:white}.nav.active{box-shadow:inset 3px 0 var(--orange)}
+.asidefoot{margin-top:auto;color:#a18dbb;font-size:11px;border:1px solid var(--line);padding:12px;border-radius:10px}
+main{width:100%;max-width:1450px;margin:auto;padding:28px 36px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.muted{color:var(--muted)}.user{display:flex;gap:9px;align-items:center;font-weight:700}.avatar{width:34px;height:34px;background:#49305f;color:#d8b4fe;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.page{display:none}.page.active{display:block}.hero{padding:30px;border:1px solid #51386b;border-radius:17px;background:linear-gradient(110deg,#392253,#241532 70%,#45245e);margin-bottom:20px;position:relative;overflow:hidden}.hero:after{content:"CS2";position:absolute;right:4%;top:-35px;font-size:150px;font-weight:1000;color:#ffffff08}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--orange);font-weight:900}.hero h1{font-size:34px;line-height:1.12;margin:9px 0}.hero p{color:#c5b5d8;max-width:620px}.btn{border:0;border-radius:8px;background:var(--orange);color:white;padding:10px 15px;font-weight:800}.btn:hover{filter:brightness(1.12)}.btn.secondary{background:#352248}.btn.danger{background:#54284f}.btn.ghost{background:transparent;border:1px solid var(--line);color:#d5c7e5}.btn:disabled{opacity:.4;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 25px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat{padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:3px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.head h2{font-size:19px;margin:0}.filters{display:flex;gap:6px}.filter{border:1px solid var(--line);background:#21172f;color:#aab6c6;border-radius:7px;padding:7px 10px;font-size:12px}.filter.active{border-color:#9b5de5;color:white;background:#352044}
+.tlist{display:grid;gap:10px}.trow{padding:16px;display:grid;grid-template-columns:1.5fr .8fr .8fr auto;gap:14px;align-items:center}.game{display:flex;align-items:center;gap:12px}.gameicon{height:42px;width:42px;border-radius:9px;background:linear-gradient(145deg,#493064,#211631);display:grid;place-items:center;font-weight:900;color:#d8b4fe}.gname{font-weight:800}.sub{font-size:11px;color:var(--muted)}.meta strong{display:block;font-size:13px}.progress{height:5px;background:#3b2a50;border-radius:8px;margin-top:6px;overflow:hidden}.progress i{display:block;height:100%;background:var(--orange)}.status{color:var(--green);font-size:10px;font-weight:900;letter-spacing:.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pad{padding:18px}.field{display:grid;gap:5px;margin:11px 0}.field label{font-size:12px;color:#c4b4d8;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#120c1c;border:1px solid #4b3562;color:white;border-radius:8px;padding:10px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}.field textarea{min-height:70px;resize:vertical}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-weight:700}.empty{padding:26px;text-align:center;color:var(--muted)}
+.bracket{display:flex;gap:18px;overflow:auto;padding:10px 0}.round{min-width:220px}.round h3{font-size:12px;color:var(--muted);letter-spacing:1px}.match{padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin:12px 0}.team{display:flex;justify-content:space-between;padding:7px 4px}.team.winner{color:var(--green);font-weight:800}.notice{padding:13px 15px;background:#241832;border:1px solid #49345f;border-radius:9px;color:#d0c0e3;font-size:12px}
+.modalbg{display:none;position:fixed;inset:0;background:#000b;z-index:5;place-items:center;padding:20px}.modalbg.open{display:grid}.modal{width:min(500px,100%);background:#1a1126;border:1px solid #52396c;border-radius:14px;padding:22px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.toast{display:none;position:fixed;bottom:20px;right:20px;background:#1d1730;border:1px solid #65458a;padding:12px 16px;border-radius:9px;z-index:9;color:#e4d4fa}
+.foot{border-top:1px solid var(--line);margin-top:32px;padding-top:15px;color:#8b79a3;font-size:11px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}aside{display:none}main{padding:18px}.trow{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}@media(max-width:550px){.stats{grid-template-columns:1fr}.trow{grid-template-columns:1fr}.hero h1{font-size:27px}.filters{display:none}}
+</style></head>
+<body>
+<div class="shell">
+<aside>
+ <div><div class="brand">CLUTCH <b>CUP</b></div><div class="tag">CS2 TOURNAMENT PLATFORM</div></div>
+ <div><div class="navtitle">ПЛАТФОРМА</div><nav>
+ <button class="nav active" data-page="home">▦　Обзор</button><button class="nav" data-page="tournaments">♜　Турниры</button><button class="nav" data-page="bracket">⌘　Сетка</button><button class="nav" data-page="rules">▤　Правила</button></nav></div>
+ <div><div class="navtitle">УПРАВЛЕНИЕ</div><nav><button class="nav" data-page="admin">⚙　Админ-панель</button><button class="nav" data-page="profile">◉　Мой профиль</button></nav></div>
+ <div class="asidefoot"><b style="color:#f2eaff">КЛАТЧ КАП · DEMO</b><br>Локальный прототип. Не является боевым сервисом.</div>
+</aside>
+<main>
+<div class="top"><div class="muted">КЛАТЧ КАП / <b id="crumb" style="color:white">Обзор</b></div><div class="user"><div class="avatar">CC</div><span id="topNick">Гость</span></div></div>
+
+<section class="page active" id="page-home">
+ <div class="hero"><div class="eyebrow">WELCOME TO THE ARENA</div><h1>Играй. Побеждай.<br>Оставь свой след.</h1><p>Турнирная площадка для сообщества Counter-Strike 2. Создавай бесплатные соревнования, собирай игроков и следи за результатами.</p><button class="btn" onclick="showPage('tournaments')">Найти турнир →</button></div>
+ <div class="stats"><div class="stat"><small>Турниров</small><strong id="statT">0</strong></div><div class="stat"><small>Свободных мест</small><strong id="statS">0</strong></div><div class="stat"><small>Моя регистрация</small><strong id="statM" style="font-size:17px">Нет</strong></div></div>
+ <div class="head"><h2>Ближайшие турниры</h2><button class="btn ghost" onclick="showPage('tournaments')">Все турниры</button></div><div id="homeList" class="tlist"></div>
+ <div class="foot">КЛАТЧ КАП © 2026 · Не связан с Valve или FACEIT.</div>
+</section>
+
+<section class="page" id="page-tournaments">
+ <div class="head"><h2>Турниры</h2><div class="filters"><button class="filter active" onclick="setFilter('all',this)">Все</button><button class="filter" onclick="setFilter('open',this)">Регистрация</button><button class="filter" onclick="setFilter('soon',this)">Скоро</button></div></div>
+ <div id="tourList" class="tlist"></div>
+ <div class="foot">В этой версии доступны только бесплатные турниры. Регистрация демонстрационная.</div>
+</section>
+
+<section class="page" id="page-bracket">
+ <div class="head"><h2>Турнирная сетка</h2><select id="bracketSelect" onchange="renderBracket()" style="background:#211631;color:white;border:1px solid var(--line);padding:8px;border-radius:7px"></select></div>
+ <div class="notice">Демонстрационная сетка на 4 команды. В админ-панели можно назначать победителей матчей. Для автоматической онлайн-сетки потребуется серверная база данных.</div>
+ <div id="bracketArea" class="bracket"></div>
+</section>
+
+<section class="page" id="page-rules">
+ <div class="head"><h2>Правила платформы</h2></div>
+ <div class="card pad"><h3>Честная игра</h3><p class="muted">Участники обязаны соблюдать правила игры и уважительно общаться.</p><h3>Подтверждение результатов</h3><p class="muted">Результат матча подтверждается капитанами или назначенным администратором. Спорные случаи рассматриваются отдельно.</p><h3>Демозаписи</h3><p class="muted">Если запись доступна, организатор сохраняет её для разбора спорных моментов. Просмотр демо сам по себе не доказывает нарушение.</p><h3>Бесплатный прототип</h3><p class="muted">В этой версии нет оплаты за участие, денежных призов или денежных операций.</p></div>
+</section>
+
+<section class="page" id="page-admin">
+ <div class="head"><h2>Админ-панель</h2><span class="status">ЛОКАЛЬНЫЙ РЕЖИМ</span></div>
+ <div class="notice">Демо-доступ открыт без пароля только для проверки интерфейса. Не публикуй эту версию как настоящую админ-панель: права доступа пока не защищены.</div>
+ <div class="grid2" style="margin-top:14px">
+  <div class="card pad"><h3 style="margin-top:0">Создать турнир</h3>
+   <div class="field"><label>Название</label><input id="newName" placeholder="Например, Clutch Cup #01"></div>
+   <div class="field"><label>Формат</label><select id="newFormat"><option>5 × 5</option><option>2 × 2</option><option>1 × 1</option></select></div>
+   <div class="field"><label>Карта</label><select id="newMap"><option>Mirage</option><option>Inferno</option><option>Dust2</option><option>Nuke</option><option>Anubis</option><option>Ancient</option></select></div>
+   <div class="field"><label>Дата и время</label><input id="newDate" placeholder="Например, 30 ноября · 19:00"></div>
+   <div class="field"><label>Количество мест</label><input id="newSlots" type="number" min="2" max="64" value="10"></div>
+   <button class="btn" onclick="createTournament()">Создать бесплатный турнир</button>
+  </div>
+  <div class="card pad"><h3 style="margin-top:0">Управление</h3><p class="muted">Выбери турнир и посмотри список зарегистрированных игроков. В этой версии данные хранятся в браузере.</p>
+   <div class="field"><label>Турнир</label><select id="adminSelect" onchange="renderAdmin()"></select></div>
+   <div id="adminDetails" class="muted">Нет турниров.</div>
+   <button class="btn secondary" style="margin-top:12px" onclick="exportData()">Экспорт данных JSON</button>
+   <button class="btn danger" style="margin-top:8px" onclick="resetData()">Сбросить демо-данные</button>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="page-profile">
+ <div class="head"><h2>Мой профиль</h2></div><div class="card pad" style="max-width:560px">
+ <div class="field"><label>Твой игровой никнейм</label><input id="profileNick" placeholder="Введите никнейм"></div><div class="field"><label>Steam profile URL (необязательно)</label><input id="profileSteam" placeholder="https://steamcommunity.com/id/..."></div><button class="btn" onclick="saveProfile()">Сохранить профиль</button>
+ <p class="sub" style="margin-top:14px">Профиль сохраняется локально в браузере. Настоящая авторизация через Steam ещё не подключена.</p></div>
+</section>
+</main></div>
+<div class="modalbg" id="joinModal"><div class="modal"><h2>Заявка на турнир</h2><p id="joinDesc" class="muted">Укажи игровой никнейм.</p><div class="field"><label>Игровой никнейм</label><input id="joinNick" maxlength="24" placeholder="YourNickname"></div><div class="modalactions"><button class="btn secondary" onclick="closeJoin()">Отмена</button><button class="btn" onclick="joinTournament()">Подать заявку</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='clutchcup_demo_v2';
+const seed=[
+{id:1,name:'Вечерний микс #01',format:'5 × 5',map:'Mirage',date:'Сегодня · 19:00',slots:10,status:'open',players:[]},
+{id:2,name:'Clutch Practice Cup',format:'5 × 5',map:'Inferno',date:'Завтра · 18:30',slots:10,status:'open',players:[]},
+{id:3,name:'Aim Weekend',format:'1 × 1',map:'Aim map',date:'Скоро · дата уточняется',slots:16,status:'soon',players:[]}
+];
+let data=load(),filter='all',joinId=null;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.tournaments))return x}catch(e){}return {tournaments:seed,profile:{nick:'',steam:''},bracket:{}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=({home:'Обзор',tournaments:'Турниры',bracket:'Сетка',rules:'Правила',admin:'Админ-панель',profile:'Мой профиль'})[p]}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(t){let n=t.players.length;return `<div class="card trow"><div class="game"><div class="gameicon">CS2</div><div><div class="gname">${esc(t.name)}</div><div class="sub">${esc(t.map)} · ${esc(t.format)}</div></div></div><div class="meta"><div class="sub">НАЧАЛО</div><strong>${esc(t.date)}</strong></div><div class="meta"><div class="sub">УЧАСТНИКИ</div><strong>${n}/${t.slots}</strong><div class="progress"><i style="width:${Math.min(100,n/t.slots*100)}%"></i></div></div><div><div class="status">${t.status==='open'?'● РЕГИСТРАЦИЯ':'● СКОРО'}</div><button class="btn" style="margin-top:7px;padding:8px 11px;font-size:12px" ${t.status!=='open'||n>=t.slots?'disabled':''} onclick="openJoin(${t.id})">Участвовать</button></div></div>`}
+function renderLists(){let ts=data.tournaments;document.getElementById('tourList').innerHTML=ts.filter(t=>filter==='all'||t.status===filter).map(card).join('')||'<div class="card empty">Турниров пока нет.</div>';document.getElementById('homeList').innerHTML=ts.slice(0,3).map(card).join('')||'<div class="card empty">Создай первый турнир в админ-панели.</div>';document.getElementById('statT').textContent=ts.length;document.getElementById('statS').textContent=ts.reduce((a,t)=>a+Math.max(0,t.slots-t.players.length),0);let nick=data.profile.nick;document.getElementById('topNick').textContent=nick||'Гость';document.getElementById('statM').textContent=nick&&ts.some(t=>t.players.includes(nick))?'Записан':'Нет'}
+function setFilter(f,el){filter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderLists()}
+function openJoin(id){joinId=id;document.getElementById('joinDesc').textContent='Турнир: '+data.tournaments.find(t=>t.id===id).name;document.getElementById('joinNick').value=data.profile.nick||'';document.getElementById('joinModal').classList.add('open')}
+function closeJoin(){document.getElementById('joinModal').classList.remove('open')}
+function joinTournament(){let nick=document.getElementById('joinNick').value.trim();let t=data.tournaments.find(t=>t.id===joinId);if(!nick)return toast('Укажи игровой никнейм');if(!t||t.players.length>=t.slots)return toast('Свободных мест нет');if(t.players.some(p=>p.toLowerCase()===nick.toLowerCase()))return toast('Этот ник уже зарегистрирован');t.players.push(nick);data.profile.nick=nick;closeJoin();save();toast('Заявка добавлена в демо-список')}
+function createTournament(){let name=document.getElementById('newName').value.trim(),slots=Number(document.getElementById('newSlots').value);if(!name)return toast('Введи название турнира');if(slots<2||slots>64)return toast('Количество мест: от 2 до 64');data.tournaments.unshift({id:Date.now(),name,format:document.getElementById('newFormat').value,map:document.getElementById('newMap').value,date:document.getElementById('newDate').value.trim()||'Дата уточняется',slots,status:'open',players:[]});document.getElementById('newName').value='';save();toast('Турнир создан')}
+function renderAdmin(){let sel=document.getElementById('adminSelect'),id=Number(sel.value),t=data.tournaments.find(x=>x.id===id),box=document.getElementById('adminDetails');if(!t){box.textContent='Нет турниров.';return}box.innerHTML=`<b>${esc(t.name)}</b><p class="sub">${t.players.length}/${t.slots} участников</p>${t.players.length?'<table class="table"><tr><th>#</th><th>Игрок</th><th></th></tr>'+t.players.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p)}</td><td><button class="btn danger" style="padding:4px 7px;font-size:10px" onclick="removePlayer(${t.id},${i})">Убрать</button></td></tr>`).join('')+'</table>':'<p class="sub">Пока никто не зарегистрировался.</p>'}<button class="btn ghost" style="margin-top:10px" onclick="deleteTournament(${t.id})">Удалить турнир</button>`}
+function renderAdminSelect(){let s=document.getElementById('adminSelect'),old=s.value;s.innerHTML=data.tournaments.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');if(data.tournaments.some(t=>String(t.id)===old))s.value=old;renderAdmin()}
+function removePlayer(id,i){let t=data.tournaments.find(x=>x.id===id);t.players.splice(i,1);save();toast('Игрок удалён из списка')}
+function deleteTournament(id){if(!confirm('Удалить турнир?'))return;data.tournaments=data.tournaments.filter(t=>t.id!==id);save();toast('Турнир удалён')}
+function saveProfile(){data.profile.nick=document.getElementById('profileNick').value.trim();data.profile.steam=document.getElementById('profileSteam').value.trim();save();toast('Профиль сохранён локально')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='clutch-cup-data.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(!confirm('Сбросить все локальные данные и вернуть демо-турниры?'))return;localStorage.removeItem(KEY);data=load();save();toast('Демо-данные восстановлены')}
+function renderBracket(){let id=Number(document.getElementById('bracketSelect').value),t=data.tournaments.find(x=>x.id===id),area=document.getElementById('bracketArea');if(!t){area.innerHTML='<div class="empty">Сначала создай турнир.</div>';return}let teams=[];for(let i=0;i<t.players.length;i+=5)teams.push(t.players.slice(i,i+5).join(', ')||'Ожидает игроков');let pair=teams.slice(0,4);while(pair.length<4)pair.push('Ожидает команду');area.innerHTML=`<div class="round"><h3>ПОЛУФИНАЛЫ</h3>${[0,1].map(i=>`<div class="match"><div class="team">${esc(pair[i*2])}</div><div class="team">${esc(pair[i*2+1])}</div><div class="sub">Демо-сетка · назначение победителей появится в следующей версии</div></div>`).join('')}</div><div class="round"><h3>ФИНАЛ</h3><div class="match"><div class="team">Победитель полуфинала 1</div><div class="team">Победитель полуфинала 2</div></div></div><div class="round"><h3>ЧЕМПИОН</h3><div class="match"><div class="team winner">Победитель финала</div></div></div>`}
+function refreshBracketSelect(){let s=document.getElementById('bracketSelect'),old=s.value;s.innerHTML=data.tournaments.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');if(data.tournaments.some(t=>String(t.id)===old))s.value=old;renderBracket()}
+function renderAll(){renderLists();renderAdminSelect();refreshBracketSelect();document.getElementById('profileNick').value=data.profile.nick||'';document.getElementById('profileSteam').value=data.profile.steam||''}
+function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+renderAll();
+</script></body></html>
